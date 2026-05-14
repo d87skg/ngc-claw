@@ -1,0 +1,45 @@
+# NGC-Claw 配置示例
+
+# 方式1: 单 Provider 配置（向后兼容）
+# api_base = "https://api.deepseek.com/v1"
+# api_key = "sk-xxx"
+# model = "deepseek-chat"
+
+# 方式2: 多 Provider 配置
+[[providers]]
+name = "mimo-openai"
+api_base = "https://token-plan-cn.xiaomimimo.com/v1"
+api_key = "tp-ckck1y6wyj4kvg90r769tjn44vq97dmx4ug6q5klspzaeroo"
+model = "MiMo-V2.5-Pro"
+disable_tools = true
+protocol = "openai"
+
+[[providers]]
+name = "mimo-anthropic"
+api_base = "https://token-plan-cn.xiaomimimo.com/anthropic"
+api_key = "tp-ckck1y6wyj4kvg90r769tjn44vq97dmx4ug6q5klspzaeroo"
+model = "MiMo-V2.5-Pro"
+disable_tools = true
+protocol = "anthropic"
+
+[[providers]]
+name = "mimo-chat"
+api_base = "https://token-plan-cn.xiaomimimo.com/v1"
+api_key = "tp-ckck1y6wyj4kvg90r769tjn44vq97dmx4ug6q5klspzaeroo"
+model = "mimo-chat"
+disable_tools = true
+protocol = "openai"
+
+[[providers]]
+name = "deepseek"
+api_base = "https://api.deepseek.com/v1"
+api_key = "sk-xxx"
+model = "deepseek-chat"
+disable_tools = false
+protocol = "openai"
+
+# 全局配置
+shell_whitelist = ["ls", "cat", "echo", "pwd", "date"]
+work_dir = "."
+max_turns = 20
+max_context_chars = 100000
